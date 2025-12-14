@@ -1,0 +1,3845 @@
+---
+# Source: matrix-stack/templates/element-web/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-client
+    app.kubernetes.io/name: element-web
+    app.kubernetes.io/instance: element-test-element-web
+    app.kubernetes.io/version: "v1.11.109"
+  name: element-test-element-web
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/haproxy/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: haproxy
+    app.kubernetes.io/instance: element-test-haproxy
+    app.kubernetes.io/version: "3.1-alpine"
+  name: element-test-haproxy
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/matrix-authentication-service/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-authentication
+    app.kubernetes.io/name: matrix-authentication-service
+    app.kubernetes.io/instance: element-test-matrix-authentication-service
+    app.kubernetes.io/version: "0.20.0"
+  name: element-test-matrix-authentication-service
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/matrix-rtc/authorisation_serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-authorisation-service
+    app.kubernetes.io/name: matrix-rtc-authorisation-service
+    app.kubernetes.io/instance: element-test-matrix-rtc-authorisation-service
+    app.kubernetes.io/version: "0.3.0"
+  name: element-test-matrix-rtc-authorisation-service
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+    app.kubernetes.io/version: "v1.9.0"
+  name: element-test-matrix-rtc-sfu
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/postgres/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-db
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/instance: element-test-postgres
+    app.kubernetes.io/version: "17-alpine"
+  name: element-test-postgres
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/synapse/synapse_serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse
+  name: element-test-synapse
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/matrix-authentication-service/secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: element-test-matrix-authentication-service
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-authentication
+    app.kubernetes.io/name: matrix-authentication-service
+    app.kubernetes.io/instance: element-test-matrix-authentication-service
+    app.kubernetes.io/version: "0.20.0"
+type: Opaque
+data:
+  
+    user-user-config.yaml: YnJhbmRpbmc6CiAgc2VydmljZV9uYW1lOiAiV2F6YWEgTWVzc2VuZ2VyIgplbWFpbDoKICBmcm9tOiAnIldhemFhIE1lc3NlbmdlciIgPHdhemFhQHRhc2tsYWIuZGV2PicKICByZXBseV90bzogJyJXYXphYSBNZXNzZW5nZXIiIDx3YXphYUB0YXNrbGFiLmRldj4nCiAgdHJhbnNwb3J0OiBzbXRwCiAgbW9kZTogdGxzCiAgaG9zdG5hbWU6IG1haWwudGFza2xhYi5kZXYKICBwb3J0OiA0NjUKICB1c2VybmFtZTogd2F6YWFAdGFza2xhYi5kZXYKICBwYXNzd29yZDogUVhxbjJKelhrcjd5MzhzCmFjY291bnQ6CiAgcGFzc3dvcmRfcmVnaXN0cmF0aW9uX2VuYWJsZWQ6IHRydWUKICBwYXNzd29yZF9yZWNvdmVyeV9lbmFibGVkOiB0cnVlCiAgYWNjb3VudF9kZWFjdGl2YXRpb25fYWxsb3dlZDogdHJ1ZQogIGxvZ2luX3dpdGhfZW1haWxfYWxsb3dlZDogdHJ1ZQo=
+---
+# Source: matrix-stack/templates/matrix-rtc/authorisation_secret.yaml
+apiVersion: v1
+kind: Secret
+metadata:
+  name: element-test-matrix-rtc-authorisation-service
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-authorisation-service
+    app.kubernetes.io/name: matrix-rtc-authorisation-service
+    app.kubernetes.io/instance: element-test-matrix-rtc-authorisation-service
+    app.kubernetes.io/version: "0.3.0"
+type: Opaque
+data:
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_secret.yaml
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+    app.kubernetes.io/version: "v1.9.0"
+  name: element-test-matrix-rtc-sfu
+  namespace: default
+data:
+---
+# Source: matrix-stack/templates/synapse/synapse_secret.yaml
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse
+  name: element-test-synapse
+  namespace: default
+data:
+  user-user-config.yaml: ZmVkZXJhdGlvbl9kb21haW5fd2hpdGVsaXN0OgotICJhY2NvdW50LnRhc2tsYWIuZGV2Igo=
+---
+# Source: matrix-stack/templates/element-web/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-client
+    app.kubernetes.io/name: element-web
+    app.kubernetes.io/instance: element-test-element-web
+    app.kubernetes.io/version: "v1.11.109"
+  name: element-test-element-web
+  namespace: default
+data:
+  config.json: |-
+    {
+      "bug_report_endpoint_url": "https://element.io/bugreports/submit",
+      "default_server_config": {
+        "m.homeserver": {
+          "base_url": "https://matrix.tasklab.dev",
+          "server_name": "main.tasklab.dev"
+        }
+      },
+      "element_call": {
+        "use_exclusively": true
+      },
+      "embedded_pages": {
+        "login_for_welcome": true
+      },
+      "features": {
+        "feature_element_call_video_rooms": true,
+        "feature_group_calls": true,
+        "feature_new_room_decoration_ui": true,
+        "feature_video_rooms": true
+      },
+      "map_style_url": "https://api.maptiler.com/maps/streets/style.json?key=fU3vlMsMn4Jb6dnEIFsx",
+      "mobile_guide_app_variant": "element",
+      "setting_defaults": {
+        "UIFeature.deactivate": false,
+        "UIFeature.passwordReset": false,
+        "UIFeature.registration": false,
+        "feature_group_calls": true
+      },
+      "sso_redirect_options": {
+        "immediate": false
+      }
+    }
+---
+# Source: matrix-stack/templates/element-web/nginx_configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-client
+    app.kubernetes.io/name: element-web
+    app.kubernetes.io/instance: element-test-element-web
+    app.kubernetes.io/version: "v1.11.109"
+  name: element-test-element-web-nginx
+  namespace: default
+data:
+    
+    default.conf: |-
+      # Copyright 2025 New Vector Ltd
+      # SPDX-License-Identifier: AGPL-3.0-only
+      
+      # Copy of https://github.com/element-hq/element-web/blob/v1.11.97/docker/nginx-templates/default.conf.template but
+      # * not as a template, using a hard-coded port
+      # * the recommendations from https://github.com/element-hq/element-web/tree/v1.11.97?tab=readme-ov-file#configuration-best-practices added
+      # * /health added for k8s
+      # * a /health endpoint
+      # * setting a charset
+      server {
+        listen       8080;
+        listen  [::]:8080;
+        server_name  localhost;
+      
+        root   /usr/share/nginx/html;  # noqa
+        index  index.html;
+        charset utf-8;
+      
+        include /etc/nginx/security_headers.conf;
+      
+        # Set no-cache for the version, config and index.html
+        # so that browsers always check for a new copy of Element Web.
+        # NB http://your-domain/ and http://your-domain/? are also covered by this
+      
+        location = /index.html {
+            add_header Cache-Control "no-cache";
+            include /etc/nginx/security_headers.conf;
+        }
+        location = /version {
+            add_header Cache-Control "no-cache";
+            include /etc/nginx/security_headers.conf;
+        }
+        # covers config.json and config.hostname.json requests as it is prefix.
+        location /config {
+            # Serving /app/config.json as per https://github.com/element-hq/element-web/blob/v1.11.97/docker/docker-entrypoint.d/18-load-element-modules.sh#L15
+            root /tmp/element-web-config;
+            add_header Cache-Control "no-cache";
+            include /etc/nginx/security_headers.conf;
+        }
+        location /modules {
+            alias /modules;
+        }
+        location = /health {
+            allow all;
+            default_type 'application/json';
+            return 200 '{"status": "ok"}';
+        }
+        # redirect server error pages to the static page /50x.html
+        #
+        error_page   500 502 503 504  /50x.html;
+      }
+      
+    # Customisations that we do at the http rather than the server level
+    http_customisations.conf: |-
+      # Copyright 2025 New Vector Ltd
+      # SPDX-License-Identifier: AGPL-3.0-only
+      
+      server_tokens off;
+      
+      set_real_ip_from 0.0.0.0/0;
+      real_ip_header X-Forwarded-For;
+      
+    # For repeated inclusion in default.conf because the add_header directives need to be repeated as per
+    # https://nginx.org/en/docs/http/ngx_http_headers_module.html#add_header as they are only inherited from
+    # the server block iff there's no add_header directives in the location block
+    security_headers.conf: |-
+      # Copyright 2025 New Vector Ltd
+      # SPDX-License-Identifier: AGPL-3.0-only
+      
+      add_header Content-Security-Policy "frame-ancestors 'self'";
+      add_header X-Content-Type-Options nosniff;
+      add_header X-Frame-Options SAMEORIGIN;
+      add_header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex";
+      add_header X-XSS-Protection "1; mode=block";
+---
+# Source: matrix-stack/templates/haproxy/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: haproxy
+    app.kubernetes.io/instance: element-test-haproxy
+    app.kubernetes.io/version: "3.1-alpine"
+  name: element-test-haproxy
+  namespace: default
+data:
+  haproxy.cfg: |
+    global
+      maxconn 40000
+      log stdout format raw local0 info
+    
+      # Allow for rewriting HTTP headers (e.g. Authorization) up to 4k
+      # https://github.com/haproxy/haproxy/issues/1743
+      tune.maxrewrite 4096
+    
+      # Allow HAProxy Stats sockets
+      stats socket ipv4@127.0.0.1:1999 level admin
+    
+    defaults
+      mode http
+      fullconn 20000
+    
+      maxconn 20000
+    
+      log global
+    
+      # wait for 5s when connecting to a server
+      timeout connect 5s
+    
+      # ... but if there is a backlog of requests, wait for 60s before returning a 500
+      timeout queue 60s
+    
+      # close client connections 5m after the last request
+      # (as recommened by https://support.cloudflare.com/hc/en-us/articles/212794707-General-Best-Practices-for-Load-Balancing-with-CloudFlare)
+      timeout client 900s
+    
+      # give clients 5m between requests (otherwise it defaults to the value of 'timeout http-request')
+      timeout http-keep-alive 900s
+    
+      # give clients 10s to complete a request (either time between handshake and first request, or time spent sending headers)
+      timeout http-request 10s
+    
+      # time out server responses after 90s
+      timeout server 180s
+    
+      # allow backend sessions to be shared across frontend sessions
+      http-reuse aggressive
+    
+      # limit the number of concurrent requests to each server, to stop
+      # the python process having to juggle hundreds of queued
+      # requests. Any requests beyond this limit are held in a queue for
+      # up to <timeout-queue> seconds, before being rejected according
+      # to "errorfile 503" below.
+      #
+      # (bear in mind that we have two haproxies, each of which will use
+      # up to this number of connections, so the actual number of
+      # connections to the server may be up to twice this figure.)
+      #
+      # Note that this is overridden for some servers and backends.
+      default-server maxconn 500
+    
+      option redispatch
+    
+      compression algo gzip
+      compression type text/plain text/html text/xml application/json text/css
+    
+      # Use a consistent hashing scheme so that worker with balancing going down doesn't cause
+      # the traffic for all others to be shuffled around.
+      hash-type consistent sdbm
+    
+    resolvers kubedns
+      parse-resolv-conf
+      accepted_payload_size 8192
+      hold timeout 600s
+      hold refused 600s
+    
+    frontend prometheus
+      bind *:8405
+      http-request use-service prometheus-exporter if { path /metrics }
+      monitor-uri /haproxy_test
+      no log
+    
+    frontend http-blackhole
+      bind *:8009
+    
+      # same as http log, with %Th (handshake time)
+      log-format "%ci:%cp [%tr] %ft %b/%s %Th/%TR/%Tw/%Tc/%Tr/%Ta %ST %B %CC %CS %tsc %ac/%fc/%bc/%sc/%rc %sq/%bq %hr %hs %{+Q}r"
+    
+      capture request header Host len 32
+      capture request header Referer len 200
+      capture request header User-Agent len 200
+    
+      http-request deny content-type application/json string '{"errcode": "M_FORBIDDEN", "error": "Blocked"}'
+    
+    
+    frontend startup
+       bind *:8406
+       acl synapse_dead nbsrv(synapse-main) lt 1
+    
+       monitor-uri   /synapse_ready
+       monitor fail  if synapse_dead
+    
+    frontend synapse-http-in
+      bind *:8008
+    
+      # same as http log, with %Th (handshake time)
+      log-format "%ci:%cp [%tr] %ft %b/%s %Th/%TR/%Tw/%Tc/%Tr/%Ta %ST %B %CC %CS %tsc %ac/%fc/%bc/%sc/%rc %sq/%bq %hr %hs %{+Q}r"
+    
+      # if we hit the maxconn on a server, and the queue timeout expires, we want
+      # to avoid returning 503, since that will cause cloudflare to mark us down.
+      #
+      # https://cbonte.github.io/haproxy-dconv/1.8/configuration.html#1.3.1 says:
+      #
+      #   503  when no server was available to handle the request, or in response to
+      #        monitoring requests which match the "monitor fail" condition
+      #
+      errorfile 503 /synapse/429.http
+    
+      capture request header Host len 32
+      capture request header Referer len 200
+      capture request header User-Agent len 200
+    
+      # before we change the 'src', stash it in a session variable
+      http-request set-var(sess.orig_src) src if !{ var(sess.orig_src) -m found }
+    
+      # in case this is not the first request on the connection, restore the
+      # 'src' to the original, in case we fail to parse the x-f-f header.
+      http-request set-src var(sess.orig_src)
+    
+      # Traditionally do this only for traffic from some limited IP addreses
+      # but the incoming router being what it is, means we have no fixed IP here.
+      http-request set-src hdr(x-forwarded-for)
+    
+      # We always add a X-Forwarded-For header (clobbering any existing
+      # headers).
+      http-request set-header X-Forwarded-For %[src]
+    
+      # Ingresses by definition run on both 80 & 443 and there's no customising of that
+      # It is up to the ingress controller and any annotations provided to it whether
+      # it sets any additional headers or not or whether it redirects http -> https
+      # We don't have control (or even visiblity) on what the ingress controller is or does
+      # So we can't guarantee the header is present
+      # https is a more sensible default than http for the missing header as we force public_baseurl to https
+      http-request set-header X-Forwarded-Proto https if !{ hdr(X-Forwarded-Proto) -m found }
+      http-request set-var(txn.x_forwarded_proto) hdr(x-forwarded-proto)
+      http-response add-header Strict-Transport-Security max-age=31536000 if { var(txn.x_forwarded_proto) -m str -i "https" }
+    
+      # If we get here then we want to proxy everything to synapse or a worker.
+    
+      # try to extract a useful access token from either the auth header or a
+      # query-param
+      http-request set-var(req.access_token) urlp("access_token") if { urlp("access_token") -m found }
+      http-request set-var(req.access_token) req.fhdr(Authorization),word(2," ") if { hdr_beg("Authorization") -i "Bearer " }
+    
+      # We also need a http header format to allow us to loadbalance and make decisions:
+      http-request set-header X-Access-Token %[var(req.access_token)]
+    
+      # Disable Google FLoC
+      http-response set-header Permissions-Policy "interest-cohort=()"
+    
+      # Load the backend from one of the map files.
+      acl has_get_map path -m reg -M -f /synapse/path_map_file_get
+    
+      http-request set-var(req.backend) path,map_reg(/synapse/path_map_file_get,main) if has_get_map METH_GET
+      http-request set-var(req.backend) path,map_reg(/synapse/path_map_file,main) unless { var(req.backend) -m found }
+      acl rendezvous path_beg /_matrix/client/unstable/org.matrix.msc4108/rendezvous
+      acl rendezvous path_beg /_synapse/client/rendezvous
+      use_backend return_204_rendezvous if { method OPTIONS } rendezvous
+      use_backend return_204_synapse if { method OPTIONS }
+    
+    
+    
+    
+      acl backend_unavailable str(),concat('synapse-',req.backend),nbsrv lt 1
+    
+      use_backend synapse-%[var(req.backend)]
+    
+    backend synapse-main
+      default-server maxconn 250
+    
+      option httpchk
+      http-check connect port 8080
+      http-check send meth GET uri /health
+    
+      # Use DNS SRV service discovery on the headless service
+      server-template main 1 _synapse-http._tcp.element-test-synapse-main.default.svc.cluster.local resolvers kubedns init-addr none check
+    
+    # a backend which responds to everything with a 204 mirroring https://github.com/element-hq/synapse/blob/v1.124.0/synapse/http/server.py#L901-L932
+    backend return_204_synapse
+      http-request return status 204 hdr "Access-Control-Allow-Origin" "*" hdr "Access-Control-Allow-Methods" "GET, HEAD, POST, PUT, DELETE, OPTIONS" hdr "Access-Control-Allow-Headers" "Origin, X-Requested-With, Content-Type, Accept, Authorization, Date" hdr "Access-Control-Expose-Headers" "Synapse-Trace-Id, Server"
+    
+    backend return_204_rendezvous
+      http-request return status 204 hdr "Access-Control-Allow-Origin" "*" hdr "Access-Control-Allow-Methods" "GET, HEAD, POST, PUT, DELETE, OPTIONS" hdr "Access-Control-Allow-Headers" "Origin, Content-Type, Accept, Content-Type, If-Match, If-None-Match" hdr "Access-Control-Expose-Headers" "Synapse-Trace-Id, Server, ETag"
+    
+    
+    
+    frontend well-known-in
+      bind *:8010
+    
+      # same as http log, with %Th (handshake time)
+      log-format "%ci:%cp [%tr] %ft %b/%s %Th/%TR/%Tw/%Tc/%Tr/%Ta %ST %B %CC %CS %tsc %ac/%fc/%bc/%sc/%rc %sq/%bq %hr %hs %{+Q}r"
+    
+      acl is_delete_put_post_method method DELETE POST PUT
+      http-request deny status 405 if is_delete_put_post_method
+    
+      acl well-known path /.well-known/matrix/server
+      acl well-known path /.well-known/matrix/client
+      acl well-known path /.well-known/matrix/support
+    
+    
+      http-request redirect  code 301  location https://chat.tasklab.dev unless well-known
+    
+      use_backend well-known-static if well-known
+      default_backend well-known-no-match
+    
+    backend well-known-static
+      mode http
+    
+      http-after-response set-header X-Frame-Options SAMEORIGIN
+      http-after-response set-header X-Content-Type-Options nosniff
+      http-after-response set-header X-XSS-Protection "1; mode=block"
+      http-after-response set-header Content-Security-Policy "frame-ancestors 'self'"
+      http-after-response set-header X-Robots-Tag "noindex, nofollow, noarchive, noimageindex"
+    
+      http-after-response set-header Access-Control-Allow-Origin *
+      http-after-response set-header Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+      http-after-response set-header Access-Control-Allow-Headers "X-Requested-With, Content-Type, Authorization"
+    
+      http-request return status 200 content-type "application/json" file "/well-known/server" if { path /.well-known/matrix/server }
+      http-request return status 200 content-type "application/json" file "/well-known/client" if { path /.well-known/matrix/client }
+      http-request return status 200 content-type "application/json" file "/well-known/support" if { path /.well-known/matrix/support }
+    
+    backend well-known-no-match
+      mode http
+    
+      http-request deny status 404
+    # a fake backend which fonxes every request with a 500. Useful for
+    # handling overloads etc.
+    backend return_500
+      http-request deny deny_status 500
+---
+# Source: matrix-stack/templates/matrix-authentication-service/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: element-test-matrix-authentication-service
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-authentication
+    app.kubernetes.io/name: matrix-authentication-service
+    app.kubernetes.io/instance: element-test-matrix-authentication-service
+    app.kubernetes.io/version: "0.20.0"
+data:
+  config.yaml: |
+    http:
+      public_base: "https://account.tasklab.dev"
+      listeners:
+      - name: web
+        binds:
+        - host: 0.0.0.0
+          port: 8080
+        resources:
+        - name: human
+        - name: discovery
+        - name: oauth
+        - name: compat
+        - name: assets
+        - name: graphql
+          # This lets us use the GraphQL API with an OAuth 2.0 access token,
+          # which we currently use in the ansible modules and in synapse-admin
+          undocumented_oauth2_access: true
+        - name: adminapi
+      - name: internal
+        binds:
+        - host: 0.0.0.0
+          port: 8081
+        resources:
+        - name: health
+        - name: prometheus
+        - name: connection-info
+    
+    
+    database:
+      uri: "postgresql://matrixauthenticationservice_user:${POSTGRES_PASSWORD}@element-test-postgres.default.svc.cluster.local:5432/matrixauthenticationservice?sslmode=prefer&application_name=matrix-authentication-service"
+    
+    
+    telemetry:
+      metrics:
+        exporter: prometheus
+    matrix:
+      homeserver: "main.tasklab.dev"
+      secret: ${SYNAPSE_SHARED_SECRET}
+      endpoint: "http://element-test-synapse-main.default.svc.cluster.local:8008"
+      kind: synapse_legacy
+    
+    policy:
+      data:
+        admin_clients: []
+        admin_users: []
+        client_registration:
+          allow_host_mismatch: false
+          allow_insecure_uris: false
+    clients:
+    - client_id: "0000000000000000000SYNAPSE"
+      client_auth_method: client_secret_basic
+      client_secret: ${SYNAPSE_OIDC_CLIENT_SECRET}
+    
+    secrets:
+      encryption_file: /secrets/element-test-generated/MAS_ENCRYPTION_SECRET
+      keys:
+      - kid: rsa
+        key_file: /secrets/element-test-generated/MAS_RSA_PRIVATE_KEY
+      - kid: prime256v1
+        key_file: /secrets/element-test-generated/MAS_ECDSA_PRIME256V1_PRIVATE_KEY
+    
+    
+    experimental:
+      access_token_ttl: 86400  # 1 day, up from 5 mins, until EX can better handle refresh tokens
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+    app.kubernetes.io/version: "v1.9.0"
+  name: element-test-matrix-rtc-sfu
+  namespace: default
+data:
+  config-underrides.yaml: |
+    rtc:
+      use_external_ip: true
+    
+    # turn server
+    turn:
+      enabled: false
+    
+    
+    
+  config-overrides.yaml: |
+    port: 7880
+    
+    prometheus:
+      port: 6789
+    
+    # Logging config
+    logging:
+      # log level, valid values: debug, info, warn, error
+      level: info
+      # log level for pion, default error
+      pion_level: error
+      # when set to true, emit json fields
+      json: false
+    
+    # WebRTC configuration
+    rtc:
+      tcp_port: 30881
+      udp_port: 30882
+    
+    key_file: /conf/keys.yaml
+    
+    room:
+      auto_create: false
+    
+    
+    
+  keys-template.yaml: |
+    ${LIVEKIT_KEY}: ${LIVEKIT_SECRET}
+---
+# Source: matrix-stack/templates/postgres/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-db
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/instance: element-test-postgres
+    app.kubernetes.io/version: "17-alpine"
+  name: element-test-postgres
+  namespace: default
+data:
+  configure-dbs.sh: |
+    #!/bin/sh
+    set -e;
+    export POSTGRES_PASSWORD=`cat /secrets/element-test-generated/POSTGRES_ADMIN_PASSWORD`;
+    export ESS_PASSWORD=`cat /secrets/element-test-generated/POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD`;
+    (
+      (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -tc "SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'matrixauthenticationservice_user'" | grep -q 1) && \
+      (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -c "ALTER USER matrixauthenticationservice_user PASSWORD '"$ESS_PASSWORD"'")
+    ) || \
+      (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -c "CREATE ROLE matrixauthenticationservice_user LOGIN PASSWORD '"$ESS_PASSWORD"'");
+    (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -tc "SELECT 1 FROM pg_database WHERE datname = 'matrixauthenticationservice'" | grep -q 1) || \
+    (echo -n $POSTGRES_PASSWORD | createdb --encoding=UTF8 --locale=C --template=template0 --owner=matrixauthenticationservice_user matrixauthenticationservice -U postgres)
+    export ESS_PASSWORD=`cat /secrets/element-test-generated/POSTGRES_SYNAPSE_PASSWORD`;
+    (
+      (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -tc "SELECT 1 FROM pg_catalog.pg_roles WHERE rolname = 'synapse_user'" | grep -q 1) && \
+      (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -c "ALTER USER synapse_user PASSWORD '"$ESS_PASSWORD"'")
+    ) || \
+      (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -c "CREATE ROLE synapse_user LOGIN PASSWORD '"$ESS_PASSWORD"'");
+    (echo -n $POSTGRES_PASSWORD | psql -W -U postgres -tc "SELECT 1 FROM pg_database WHERE datname = 'synapse'" | grep -q 1) || \
+    (echo -n $POSTGRES_PASSWORD | createdb --encoding=UTF8 --locale=C --template=template0 --owner=synapse_user synapse -U postgres)
+---
+# Source: matrix-stack/templates/synapse/synapse_configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse
+  name: element-test-synapse
+  namespace: default
+data:
+  
+  01-homeserver-underrides.yaml: |
+    report_stats: false
+    
+    require_auth_for_profile_requests: true
+    
+    federation_client_minimum_tls_version: '1.2'
+    # The maximum allowed duration by which sent events can be delayed, as
+    # per MSC4140.
+    max_event_delay_duration: 24h
+    
+    rc_message:
+      # This needs to match at least e2ee key sharing frequency plus a bit of headroom
+      # Note key sharing events are bursty
+      per_second: 0.5
+      burst_count: 30
+    
+    rc_delayed_event_mgmt:
+      # This needs to match at least the heart-beat frequency plus a bit of headroom
+      # Currently the heart-beat is every 5 seconds which translates into a rate of 0.2s
+      per_second: 1
+      burst_count: 20
+    
+  04-homeserver-overrides.yaml: |
+    public_baseurl: https://matrix.tasklab.dev/
+    server_name: main.tasklab.dev
+    signing_key_path: /secrets/element-test-generated/SYNAPSE_SIGNING_KEY
+    enable_metrics: true
+    log_config: "/conf/log_config.yaml"
+    macaroon_secret_key_path:  /secrets/element-test-generated/SYNAPSE_MACAROON
+    registration_shared_secret_path: /secrets/element-test-generated/SYNAPSE_REGISTRATION_SHARED_SECRET
+    
+    database:
+      name: psycopg2
+      args:
+        user: "synapse_user"
+        password: ${SYNAPSE_POSTGRES_PASSWORD}
+        database: "synapse"
+        host: "element-test-postgres.default.svc.cluster.local"
+        port: 5432
+        sslmode: prefer
+    
+    
+        application_name: ${APPLICATION_NAME}
+        keepalives: 1
+        keepalives_idle: 10
+        keepalives_interval: 10
+        keepalives_count: 3
+    
+    # The default as of 1.27.0
+    ip_range_blacklist:
+    - '127.0.0.0/8'
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '100.64.0.0/10'
+    - '192.0.0.0/24'
+    - '169.254.0.0/16'
+    - '192.88.99.0/24'
+    - '198.18.0.0/15'
+    - '192.0.2.0/24'
+    - '198.51.100.0/24'
+    - '203.0.113.0/24'
+    - '224.0.0.0/4'
+    - '::1/128'
+    - 'fe80::/10'
+    - 'fc00::/7'
+    - '2001:db8::/32'
+    - 'ff00::/8'
+    - 'fec0::/10'
+    experimental_features:
+      # MSC3266: Room summary API. Used for knocking over federation
+      msc3266_enabled: true
+      # MSC4222 needed for syncv2 state_after. This allow clients to
+      # correctly track the state of the room.
+      msc4222_enabled: true
+      msc3861:
+        enabled: true
+    
+        issuer: http://element-test-matrix-authentication-service.default.svc.cluster.local:8080/
+        client_id: 0000000000000000000SYNAPSE
+        client_auth_method: client_secret_basic
+        # client.<client_id> in the MAS secret
+        client_secret_path: /secrets/element-test-generated/MAS_SYNAPSE_OIDC_CLIENT_SECRET
+        # serverSecret in the MAS secret
+        admin_token_path: /secrets/element-test-generated/MAS_SYNAPSE_SHARED_SECRET
+        introspection_endpoint: "http://element-test-matrix-authentication-service.default.svc.cluster.local:8080/oauth2/introspect"
+    
+      # QR Code Login. Requires MAS
+      msc4108_enabled: true
+    password_config:
+      localdb_enabled: false
+      enabled: false
+    
+    send_federation: true
+    
+    # This is still required despite media_storage_providers as otherwise Synapse attempts to mkdir /media_store
+    media_store_path: "/media/media_store"
+    max_upload_size: "100M"
+    
+    start_pushers: true
+    
+    instance_map:
+      main:
+        host: element-test-synapse-main.default.svc.cluster.local.
+        port: 9093
+    
+  05-main.yaml: |
+    
+    worker_app: synapse.app.homeserver
+    listeners:
+    - port: 8008
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: true
+      resources:
+      - names:
+        - client
+        - federation
+        compress: false
+    - port: 9093
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: false
+      resources:
+      - names: [replication]
+        compress: false
+    - type: metrics
+      port: 9001
+      bind_addresses: ['0.0.0.0']
+    - port: 8080
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: false
+      resources:
+      - names: [health]
+        compress: false
+    enable_media_repo: true
+    
+  log_config.yaml: |
+    version: 1
+    
+    formatters:
+      precise:
+        format: '%(asctime)s - %(name)s - %(lineno)d - %(levelname)s - %(request)s - %(message)s'
+    
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: precise
+    
+    loggers:
+      synapse.storage.SQL:
+        level: "INFO"
+    
+    root:
+      level: "INFO"
+      handlers:
+      - console
+    
+    disable_existing_loggers: false
+---
+# Source: matrix-stack/templates/synapse/synapse_haproxy_configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse
+  name: element-test-synapse-haproxy
+  namespace: default
+data:
+  429.http: |
+    
+  path_map_file: |
+    # A map file that is used in haproxy config to map from matrix paths to the
+    # named backend. The format is: path_regexp backend_name
+    
+    
+    
+  path_map_file_get: |
+    # A map file that is used in haproxy config to map from matrix paths to the
+    # named backend. The format is: path_regexp backend_name
+---
+# Source: matrix-stack/templates/well-known/configmap.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-delegation
+    app.kubernetes.io/name: well-known-delegation
+    app.kubernetes.io/instance: element-test-well-known-delegation
+    app.kubernetes.io/version: "3.1-alpine"
+  name: element-test-well-known-haproxy
+  namespace: default
+data:
+  client: |
+    {
+      "m.homeserver": {
+        "base_url": "https://matrix.tasklab.dev"
+      },
+      "org.matrix.msc2965.authentication": {
+        "account": "https://account.tasklab.dev/account",
+        "issuer": "https://account.tasklab.dev/"
+      },
+      "org.matrix.msc4143.rtc_foci": [
+        {
+          "livekit_service_url": "https://mrtc.tasklab.dev",
+          "type": "livekit"
+        }
+      ]
+    }
+  server: |
+    {
+      "m.server": "matrix.tasklab.dev:443"
+    }
+  support: |
+    {}
+---
+# Source: matrix-stack/templates/postgres/pvc.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    helm.sh/resource-policy: keep
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-db
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/instance: element-test-postgres
+    app.kubernetes.io/version: "17-alpine"
+  name: element-test-postgres-data
+  namespace: default
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+# Source: matrix-stack/templates/synapse/synapse_persistentvolumeclaim.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  annotations:
+    helm.sh/resource-policy: keep
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse
+  name: element-test-synapse-media
+  namespace: default
+spec:
+  accessModes:
+  - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+# Source: matrix-stack/templates/element-web/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-client
+    app.kubernetes.io/name: element-web
+    app.kubernetes.io/instance: element-test-element-web
+    app.kubernetes.io/version: "v1.11.109"
+  name: element-test-element-web
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: element
+    name: web
+  selector:
+    app.kubernetes.io/instance: element-test-element-web
+---
+# Source: matrix-stack/templates/haproxy/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: haproxy
+    app.kubernetes.io/instance: element-test-haproxy
+    app.kubernetes.io/version: "3.1-alpine"
+  name: element-test-haproxy
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - name: haproxy-metrics
+    port: 8405
+    targetPort: haproxy-metrics
+  selector:
+    app.kubernetes.io/instance: "element-test-haproxy"
+---
+# Source: matrix-stack/templates/matrix-authentication-service/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: element-test-matrix-authentication-service
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-authentication
+    app.kubernetes.io/name: matrix-authentication-service
+    app.kubernetes.io/instance: element-test-matrix-authentication-service
+    app.kubernetes.io/version: "0.20.0"
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    protocol: TCP
+    name: http
+  - port: 8081
+    protocol: TCP
+    name: internal
+  selector:
+    app.kubernetes.io/instance: "element-test-matrix-authentication-service"
+---
+# Source: matrix-stack/templates/matrix-rtc/authorisation_service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-authorisation-service
+    app.kubernetes.io/name: matrix-rtc-authorisation-service
+    app.kubernetes.io/instance: element-test-matrix-rtc-authorisation-service
+    app.kubernetes.io/version: "0.3.0"
+  name: element-test-matrix-rtc-authorisation-service
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 8080
+    targetPort: http
+  selector:
+    app.kubernetes.io/instance: "element-test-matrix-rtc-authorisation-service"
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_rtc_tcp_service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu-rtc
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu-rtc
+    app.kubernetes.io/version: "v1.9.0"
+  name: element-test-matrix-rtc-sfu-tcp
+  namespace: default
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  ports:
+  - name: "rtc-tcp"
+    protocol: "TCP"
+    port: 30881
+    targetPort: 30881
+    nodePort: 30881
+  selector:
+    app.kubernetes.io/instance: "element-test-matrix-rtc-sfu"
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_rtc_udp_muxer_service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu-rtc
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu-rtc
+    app.kubernetes.io/version: "v1.9.0"
+  name: element-test-matrix-rtc-sfu-muxed-udp
+  namespace: default
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  ports:
+  - name: "rtc-muxed-udp"
+    protocol: "UDP"
+    port: 30882
+    targetPort: 30882
+    nodePort: 30882
+  selector:
+    app.kubernetes.io/instance: "element-test-matrix-rtc-sfu"
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+    app.kubernetes.io/version: "v1.9.0"
+  name: element-test-matrix-rtc-sfu
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - name: http
+    port: 7880
+    targetPort: http
+  - name: metrics
+    port: 6789
+    targetPort: metrics
+  selector:
+    app.kubernetes.io/instance: "element-test-matrix-rtc-sfu"
+---
+# Source: matrix-stack/templates/postgres/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-db
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/instance: element-test-postgres
+    app.kubernetes.io/version: "17-alpine"
+  name: element-test-postgres
+  namespace: default
+spec:
+  clusterIP: None
+  ports:
+  - port: 5432
+    name: postgres
+  - port: 9187
+    name: metrics
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/instance: element-test-postgres
+---
+# Source: matrix-stack/templates/synapse/synapse_http_service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    k8s.element.io/target-name: haproxy
+    k8s.element.io/target-instance: element-test-haproxy
+    app.kubernetes.io/version: "3.1-alpine"
+  name: element-test-synapse
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - name: haproxy-synapse
+    port: 8008
+    targetPort: haproxy-synapse
+  - name: haproxy-403
+    port: 8009
+    targetPort: haproxy-403
+  selector:
+    app.kubernetes.io/instance: "element-test-haproxy"
+---
+# Source: matrix-stack/templates/synapse/synapse_service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse-main
+    app.kubernetes.io/instance: element-test-synapse-main
+    app.kubernetes.io/version: "v1.135.2"
+    
+    k8s.element.io/synapse-instance: element-test-synapse
+  name: element-test-synapse-main
+  namespace: default
+spec:
+  clusterIP: None
+  ports:
+  - name: synapse-http
+    port: 8008
+    targetPort: synapse-http
+  - name: synapse-repl
+    port: 9093
+    targetPort: synapse-repl
+  - name: synapse-health
+    port: 8080
+    targetPort: synapse-health
+  - name: synapse-metrics
+    port: 9001
+    targetPort: synapse-metrics
+  selector:
+    app.kubernetes.io/instance: element-test-synapse-main
+---
+# Source: matrix-stack/templates/well-known/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: well-known-ingress
+    app.kubernetes.io/instance: element-test-well-known-ingress
+    app.kubernetes.io/version: "3.1-alpine"
+    k8s.element.io/target-name: haproxy
+    k8s.element.io/target-instance: element-test-haproxy
+  name: element-test-well-known
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - name: haproxy-wkd
+    port: 8010
+    targetPort: haproxy-wkd
+  selector:
+    app.kubernetes.io/instance: "element-test-haproxy"
+---
+# Source: matrix-stack/templates/element-web/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-client
+    app.kubernetes.io/name: element-web
+    app.kubernetes.io/instance: element-test-element-web
+    app.kubernetes.io/version: "v1.11.109"
+    k8s.element.io/element-web-config-hash: "595477e54fd957caa04045433485cc13c0771d1e"
+    k8s.element.io/nginx-config-hash: "8dc38ddf914099a1a0f170c20852c756c571cdbd"
+  name: element-test-element-web
+  namespace: default
+spec:
+  
+  
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-element-web
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-client
+        app.kubernetes.io/name: element-web
+        app.kubernetes.io/instance: element-test-element-web
+        app.kubernetes.io/version: "v1.11.109"
+        k8s.element.io/element-web-config-hash: "595477e54fd957caa04045433485cc13c0771d1e"
+        k8s.element.io/nginx-config-hash: "8dc38ddf914099a1a0f170c20852c756c571cdbd"
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-element-web
+      securityContext:
+        fsGroup: 10004
+        runAsGroup: 10004
+        runAsNonRoot: true
+        runAsUser: 10004
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: element-web
+        image: "ghcr.io/element-hq/element-web:v1.11.109"
+        imagePullPolicy: Always
+        
+        env:
+        - name: NGINX_ENVSUBST_TEMPLATE_DIR
+          value: /non-existant-so-that-this-works-with-read-only-root-filesystem
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        ports:
+        - containerPort: 8080
+          name: element
+          protocol: TCP
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: element
+            scheme: HTTP
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 3
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: element
+            scheme: HTTP
+        startupProbe:
+          
+          failureThreshold: 4
+          periodSeconds: 3
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: element
+            scheme: HTTP
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        volumeMounts:
+        - mountPath: /app/config.json
+          name: config
+          readOnly: true
+          subPath: config.json
+        - mountPath: /etc/nginx/conf.d/default.conf
+          name: nginx-config
+          readOnly: true
+          subPath: default.conf
+        - mountPath: /etc/nginx/conf.d/http_customisations.conf
+          name: nginx-config
+          readOnly: true
+          subPath: http_customisations.conf
+        - mountPath: /etc/nginx/security_headers.conf
+          name: nginx-config
+          readOnly: true
+          subPath: security_headers.conf
+        - mountPath: /tmp
+          name: nginx-tmp
+      restartPolicy: Always
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: element-test-element-web
+        name: config
+      - configMap:
+          defaultMode: 420
+          name: element-test-element-web-nginx
+        name: nginx-config
+      - emptyDir:
+          medium: Memory
+        name: nginx-tmp
+---
+# Source: matrix-stack/templates/haproxy/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: haproxy
+    app.kubernetes.io/instance: element-test-haproxy
+    app.kubernetes.io/version: "3.1-alpine"
+    k8s.element.io/shared-haproxy-config-hash: "24064e4870f7f0f35890d38c35a1c114dbdecf5a"
+    k8s.element.io/synapse-haproxy-config-hash: "92abbfe6537d8fd95f97e90d5696a6f744f9e47d"
+    k8s.element.io/wellknowndelegation-haproxy-config-hash: 0e45c33879df215100fe1d59c89935108bfcc435
+  name: element-test-haproxy
+  namespace: default
+spec:
+  
+  
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-haproxy
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-stack-ingress
+        app.kubernetes.io/name: haproxy
+        app.kubernetes.io/instance: element-test-haproxy
+        app.kubernetes.io/version: "3.1-alpine"
+        k8s.element.io/shared-haproxy-config-hash: 24064e4870f7f0f35890d38c35a1c114dbdecf5a
+        k8s.element.io/synapse-haproxy-config-hash: 92abbfe6537d8fd95f97e90d5696a6f744f9e47d
+        k8s.element.io/wellknowndelegation-haproxy-config-hash: 0e45c33879df215100fe1d59c89935108bfcc435
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-haproxy
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: haproxy
+        args:
+        - "-f"
+        - "/usr/local/etc/haproxy/haproxy.cfg"
+        - "-dW"
+        image: "docker.io/library/haproxy:3.1-alpine"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        ports:
+        - containerPort: 8008
+          name: haproxy-synapse
+          protocol: TCP
+        - containerPort: 8009
+          name: haproxy-403
+          protocol: TCP
+        - containerPort: 8010
+          name: haproxy-wkd
+          protocol: TCP
+        - containerPort: 8405
+          name: haproxy-metrics
+          protocol: TCP
+        - containerPort: 8406
+          name: synapse-ready
+          protocol: TCP
+        startupProbe:
+          
+          failureThreshold: 150
+          periodSeconds: 2
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /synapse_ready
+            port: synapse-ready
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+          httpGet:
+            path: /haproxy_test
+            port: haproxy-metrics
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+          httpGet:
+            path: /haproxy_test
+            port: haproxy-metrics
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        volumeMounts:
+        - name: haproxy-config
+          mountPath: "/usr/local/etc/haproxy"
+          readOnly: true
+        - name: synapse-haproxy
+          mountPath: "/synapse"
+          readOnly: true
+        - name: well-known-haproxy
+          mountPath: "/well-known"
+          readOnly: true
+      volumes:
+      - configMap:
+          name: "element-test-haproxy"
+          defaultMode: 420
+        name: haproxy-config
+      - configMap:
+          name: "element-test-synapse-haproxy"
+          defaultMode: 420
+        name: synapse-haproxy
+      - configMap:
+          name: "element-test-well-known-haproxy"
+          defaultMode: 420
+        name: well-known-haproxy
+---
+# Source: matrix-stack/templates/matrix-authentication-service/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-authentication
+    app.kubernetes.io/name: matrix-authentication-service
+    app.kubernetes.io/instance: element-test-matrix-authentication-service
+    app.kubernetes.io/version: "0.20.0"
+    k8s.element.io/matrix-authentication-service-config-hash: 596805018d6256400a9bb75f5b95e2e5c396ad89
+    k8s.element.io/matrix-authentication-service-secret-hash: 556b92f2f42b99ad2080d5cb0702bff2f9833cfc
+    k8s.element.io/postgres-password-matrixauthenticationserv-hash: 866b668ba3afebcd52f0296b29468923995500fe
+  name: element-test-matrix-authentication-service
+  namespace: default
+spec:
+  
+  
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-matrix-authentication-service
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-authentication
+        app.kubernetes.io/name: matrix-authentication-service
+        app.kubernetes.io/instance: element-test-matrix-authentication-service
+        app.kubernetes.io/version: "0.20.0"
+        k8s.element.io/matrix-authentication-service-config-hash: "596805018d6256400a9bb75f5b95e2e5c396ad89"
+        k8s.element.io/matrix-authentication-service-secret-hash: "556b92f2f42b99ad2080d5cb0702bff2f9833cfc"
+        k8s.element.io/postgres-password-matrixauthenticationserv-hash: 866b668ba3afebcd52f0296b29468923995500fe
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-matrix-authentication-service
+      securityContext:
+        fsGroup: 10005
+        runAsGroup: 10005
+        runAsNonRoot: true
+        runAsUser: 10005
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      initContainers:
+      
+      - name: render-config
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - render-config
+        - -output
+        - /conf/config.yaml
+        - /secrets/element-test-matrix-authentication-service/user-user-config.yaml
+        - /config-templates/config.yaml
+        
+        env:
+        - name: POSTGRES_PASSWORD
+          value: '{{ readfile "/secrets/element-test-generated/POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD"
+            | urlencode }}'
+        - name: SYNAPSE_OIDC_CLIENT_SECRET
+          value: '{{ readfile "/secrets/element-test-generated/MAS_SYNAPSE_OIDC_CLIENT_SECRET"
+            | quote }}'
+        - name: SYNAPSE_SHARED_SECRET
+          value: '{{ readfile "/secrets/element-test-generated/MAS_SYNAPSE_SHARED_SECRET" |
+            quote }}'
+        resources:
+          limits:
+            memory: 350Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        volumeMounts:
+        - mountPath: /config-templates
+          name: plain-config
+          readOnly: true
+        - mountPath: /secrets/element-test-matrix-authentication-service
+          name: "secret-ed702f1d763e"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf
+          name: rendered-config
+          readOnly: false
+      - name: db-wait
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - tcpwait
+        - -address
+        - "element-test-postgres.default.svc.cluster.local:5432"
+        resources:
+          limits:
+            memory: 350Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+      - name: database-migrate
+        args: ["database", "migrate"]
+        image: "ghcr.io/element-hq/matrix-authentication-service:0.20.0"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        env:
+        - name: MAS_CONFIG
+          value: /conf/config.yaml
+        resources:
+          limits:
+            memory: 350Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        volumeMounts:
+        - mountPath: "/conf/config.yaml"
+          name: rendered-config
+          subPath: config.yaml
+          readOnly: true
+        - mountPath: /secrets/element-test-matrix-authentication-service
+          name: "secret-ed702f1d763e"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+      containers:
+      - name: matrix-authentication-service
+        args:
+        - server
+        - --no-migrate
+
+
+        image: "ghcr.io/element-hq/matrix-authentication-service:0.20.0"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        env:
+        - name: MAS_CONFIG
+          value: /conf/config.yaml
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+          name: http
+        - containerPort: 8081
+          protocol: TCP
+          name: internal
+        resources:
+          limits:
+            memory: 350Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        startupProbe:
+          
+          failureThreshold: 4
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: internal
+            scheme: HTTP
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: internal
+            scheme: HTTP
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: internal
+            scheme: HTTP
+        volumeMounts:
+        - mountPath: "/conf/config.yaml"
+          name: rendered-config
+          subPath: config.yaml
+          readOnly: true
+        - mountPath: /secrets/element-test-matrix-authentication-service
+          name: "secret-ed702f1d763e"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: element-test-matrix-authentication-service
+        name: plain-config
+      - secret:
+          secretName: element-test-matrix-authentication-service
+        name: secret-ed702f1d763e
+      - secret:
+          secretName: element-test-generated
+        name: secret-18c15ed64849
+      - emptyDir:
+          medium: Memory
+        name: "rendered-config"
+---
+# Source: matrix-stack/templates/matrix-rtc/authorisation_deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-authorisation-service
+    app.kubernetes.io/name: matrix-rtc-authorisation-service
+    app.kubernetes.io/instance: element-test-matrix-rtc-authorisation-service
+    app.kubernetes.io/version: "0.3.0"
+    k8s.element.io/matrix-rtc-authorisation-service-secret-hash: da39a3ee5e6b4b0d3255bfef95601890afd80709
+  name: element-test-matrix-rtc-authorisation-service
+  namespace: default
+spec:
+  
+  
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-matrix-rtc-authorisation-service
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-rtc-authorisation-service
+        app.kubernetes.io/name: matrix-rtc-authorisation-service
+        app.kubernetes.io/instance: element-test-matrix-rtc-authorisation-service
+        app.kubernetes.io/version: "0.3.0"
+        k8s.element.io/matrix-rtc-authorisation-service-secret-hash: da39a3ee5e6b4b0d3255bfef95601890afd80709
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-matrix-rtc-authorisation-service
+      securityContext:
+        fsGroup: 10033
+        runAsGroup: 10033
+        runAsNonRoot: true
+        runAsUser: 10033
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: matrix-rtc-authorisation-service
+        image: "ghcr.io/element-hq/lk-jwt-service:0.3.0"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        env:
+        - name: LIVEKIT_FULL_ACCESS_HOMESERVERS
+          value: '*'
+        - name: LIVEKIT_KEY
+          value: matrix-rtc
+        - name: LIVEKIT_SECRET_FROM_FILE
+          value: /secrets/element-test-generated/ELEMENT_CALL_LIVEKIT_SECRET
+        - name: LIVEKIT_URL
+          value: wss://mrtc.tasklab.dev
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /healthz
+            port: http
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /healthz
+            port: http
+        startupProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /healthz
+            port: http
+        resources:
+          limits:
+            memory: 20Mi
+          requests:
+            cpu: 50m
+            memory: 20Mi
+        volumeMounts:
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+      volumes:
+      - secret:
+          secretName: element-test-generated
+        name: "secret-18c15ed64849"
+---
+# Source: matrix-stack/templates/matrix-rtc/sfu_deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-rtc-voip-server
+    app.kubernetes.io/name: matrix-rtc-sfu
+    app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+    app.kubernetes.io/version: "v1.9.0"
+    k8s.element.io/matrix-rtc-sfu-config-hash: c5dd5c7156e0cd5b06a371f9ae6bddae07e70b99
+  name: element-test-matrix-rtc-sfu
+  namespace: default
+spec:
+  
+  
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-rtc-voip-server
+        app.kubernetes.io/name: matrix-rtc-sfu
+        app.kubernetes.io/instance: element-test-matrix-rtc-sfu
+        app.kubernetes.io/version: "v1.9.0"
+        k8s.element.io/matrix-rtc-sfu-config-hash: c5dd5c7156e0cd5b06a371f9ae6bddae07e70b99
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-matrix-rtc-sfu
+      securityContext:
+        fsGroup: 10030
+        runAsGroup: 10030
+        runAsNonRoot: true
+        runAsUser: 10030
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      initContainers:
+      - name: render-config-keys-yaml
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - render-config
+        - -output
+        - /conf/keys.yaml
+        - /config-templates/keys-template.yaml
+        
+        env:
+        - name: LIVEKIT_KEY
+          value: matrix-rtc
+        - name: LIVEKIT_SECRET
+          value: '{{ readfile "/secrets/element-test-generated/ELEMENT_CALL_LIVEKIT_SECRET"
+            }}'
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        volumeMounts:
+        - mountPath: /config-templates
+          name: plain-config
+          readOnly: true
+        - mountPath: /secrets/element-test-matrix-rtc-sfu
+          name: "secret-65f07c5018bf"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf
+          name: rendered-config
+          readOnly: false
+      - name: render-config-sfu
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - render-config
+        - -output
+        - /conf/config.yaml
+        - /config-templates/config-underrides.yaml
+        - /config-templates/config-overrides.yaml
+        
+        env:
+        - name: LIVEKIT_KEY
+          value: matrix-rtc
+        - name: LIVEKIT_SECRET
+          value: '{{ readfile "/secrets/element-test-generated/ELEMENT_CALL_LIVEKIT_SECRET"
+            }}'
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        volumeMounts:
+        - mountPath: /config-templates
+          name: plain-config
+          readOnly: true
+        - mountPath: /secrets/element-test-matrix-rtc-sfu
+          name: "secret-65f07c5018bf"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf
+          name: rendered-config
+          readOnly: false
+      hostNetwork: false
+      containers:
+      - name: sfu
+        args:
+        - --config
+        - /conf/config.yaml
+        image: "docker.io/livekit/livekit-server:v1.9.0"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        ports:
+        - containerPort: 6789
+          name: metrics
+          protocol: TCP
+        - containerPort: 7880
+          name: http
+          protocol: TCP
+        - containerPort: 30881
+          name: rtc-tcp
+          protocol: TCP
+        - containerPort: 30882
+          name: rtc-muxed-udp
+          protocol: TCP
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /
+            port: http
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /
+            port: http
+        startupProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /
+            port: http
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 150Mi
+        volumeMounts:
+        - mountPath: "/conf/config.yaml"
+          name: rendered-config
+          subPath: config.yaml
+          readOnly: true
+        - mountPath: /secrets/element-test-matrix-rtc-sfu
+          name: "secret-65f07c5018bf"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf/keys.yaml
+          name: rendered-config
+          subPath: keys.yaml
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: element-test-matrix-rtc-sfu
+        name: plain-config
+      - secret:
+          secretName: element-test-matrix-rtc-sfu
+        name: secret-65f07c5018bf
+      - secret:
+          secretName: element-test-generated
+        name: secret-18c15ed64849
+      - emptyDir:
+          medium: Memory
+        name: "rendered-config"
+---
+# Source: matrix-stack/templates/postgres/statefulset.yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-db
+    app.kubernetes.io/name: postgres
+    app.kubernetes.io/instance: element-test-postgres
+    app.kubernetes.io/version: "17-alpine"
+    k8s.element.io/postgres-secret-hash: "0a12b0c114451a998650686867f4f83b639bca1d"
+    k8s.element.io/postgres-config-hash: "8ecdc93cdb85a9cb4bba2f7eb36cc7e6552bf0c5"
+  name: element-test-postgres
+  namespace: default
+spec:
+  serviceName: element-test-postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-postgres
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-stack-db
+        app.kubernetes.io/name: postgres
+        app.kubernetes.io/instance: element-test-postgres
+        app.kubernetes.io/version: "17-alpine"
+        k8s.element.io/postgres-secret-hash: "0a12b0c114451a998650686867f4f83b639bca1d"
+        k8s.element.io/postgres-config-hash: "8ecdc93cdb85a9cb4bba2f7eb36cc7e6552bf0c5"
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-postgres
+      securityContext:
+        fsGroup: 10091
+        runAsGroup: 10091
+        runAsNonRoot: true
+        runAsUser: 10091
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: postgres
+        image: "docker.io/postgres:17-alpine"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        env:
+        - name: LC_COLLATE
+          value: C
+        - name: LC_CTYPE
+          value: C
+        - name: PGDATA
+          value: /var/lib/postgres/data/pgdata
+        - name: POSTGRES_INITDB_ARGS
+          value: -E UTF8
+        - name: POSTGRES_PASSWORD_FILE
+          value: /secrets/element-test-generated/POSTGRES_ADMIN_PASSWORD
+        args:
+        
+        
+        - "-c"
+        - "max_connections=256"
+        - "-c"
+        - "shared_buffers=1024MB"
+        - "-c"
+        - "effective_cache_size=3840MB"
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        lifecycle:
+          preStop:
+            exec:
+              command: ["pg_ctl", "stop", "-D", "/var/lib/postgres/data", "-w", "-t", "55", "-m", "fast"]
+        startupProbe:
+          
+          failureThreshold: 8
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          exec:
+            command: ["psql", "-w", "-U", "postgres", "-d", "postgres", "-c", "SELECT 1"]
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+          exec:
+            command: ["psql", "-w", "-U", "postgres", "-d", "postgres", "-c", "SELECT 1"]
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+          exec:
+            command: ["psql", "-w", "-U", "postgres", "-d", "postgres", "-c", "SELECT 1"]
+        volumeMounts:
+        - mountPath: /secrets/element-test-generated/POSTGRES_SYNAPSE_PASSWORD
+          name: "secret-generated"
+          subPath: "POSTGRES_SYNAPSE_PASSWORD"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated/POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD
+          name: "secret-generated"
+          subPath: "POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated/POSTGRES_ADMIN_PASSWORD
+          name: "secret-generated"
+          subPath: "POSTGRES_ADMIN_PASSWORD"
+          readOnly: true
+        - name: config
+          mountPath: /docker-entrypoint-initdb.d/init-ess-dbs.sh
+          subPath: configure-dbs.sh
+        - name: database
+          mountPath: /var/lib/postgres/data
+        - name: temp
+          mountPath: /tmp
+        - name: var-run
+          mountPath: /var/run
+      - name: postgres-ess-updater
+        image: "docker.io/postgres:17-alpine"
+        imagePullPolicy: Always
+        command:
+        - /bin/sh
+        - -c
+        - >
+          while ! pg_isready -d postgres -U postgres -h localhost; do echo "Postgres not yet ready"; sleep 1; done;
+          echo "Postgres now ready, so changing password";
+          export PGHOST=localhost;
+          /bin/sh /var/run/configure-ess-dbs.sh;
+          echo "Done";
+          trap : TERM INT; sleep infinity & wait
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        env:
+        - name: LC_COLLATE
+          value: C
+        - name: LC_CTYPE
+          value: C
+        - name: PGDATA
+          value: /var/lib/postgres/data/pgdata
+        - name: POSTGRES_INITDB_ARGS
+          value: -E UTF8
+        - name: POSTGRES_PASSWORD_FILE
+          value: /secrets/element-test-generated/POSTGRES_ADMIN_PASSWORD
+        args:
+        
+        
+        - "-c"
+        - "max_connections=256"
+        - "-c"
+        - "shared_buffers=1024MB"
+        - "-c"
+        - "effective_cache_size=3840MB"
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        lifecycle:
+          preStop:
+            exec:
+              command: ["pg_ctl", "stop", "-D", "/var/lib/postgres/data", "-w", "-t", "55", "-m", "fast"]
+        startupProbe:
+          
+          failureThreshold: 8
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          exec:
+            command: ["psql", "-w", "-U", "postgres", "-d", "postgres", "-c", "SELECT 1"]
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+          exec:
+            command: ["psql", "-w", "-U", "postgres", "-d", "postgres", "-c", "SELECT 1"]
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+          exec:
+            command: ["psql", "-w", "-U", "postgres", "-d", "postgres", "-c", "SELECT 1"]
+        ports:
+        - containerPort: 5432
+          name: postgres
+        volumeMounts:
+        - mountPath: /secrets/element-test-generated/POSTGRES_SYNAPSE_PASSWORD
+          name: "secret-generated"
+          subPath: "POSTGRES_SYNAPSE_PASSWORD"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated/POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD
+          name: "secret-generated"
+          subPath: "POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated/POSTGRES_ADMIN_PASSWORD
+          name: "secret-generated"
+          subPath: "POSTGRES_ADMIN_PASSWORD"
+          readOnly: true
+        - name: config
+          mountPath: /var/run/configure-ess-dbs.sh
+          subPath: configure-dbs.sh
+        - name: var-run
+          mountPath: /var/run
+      - name: postgres-exporter
+        image: "docker.io/prometheuscommunity/postgres-exporter:v0.17.0"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        
+        env:
+        - name: DATA_SOURCE_URI
+          value: localhost?sslmode=disable
+        - name: DATA_SOURCE_USER
+          value: postgres
+        ports:
+        - name: metrics
+          containerPort: 9187
+        startupProbe:
+          
+          failureThreshold: 20
+          periodSeconds: 2
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /metrics
+            port: metrics
+        livenessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 6
+          successThreshold: 1
+          timeoutSeconds: 2
+          httpGet:
+            path: /metrics
+            port: metrics
+        readinessProbe:
+          
+          failureThreshold: 3
+          periodSeconds: 2
+          successThreshold: 2
+          timeoutSeconds: 2
+          httpGet:
+            path: /metrics
+            port: metrics
+        resources:
+          limits:
+            memory: 500Mi
+          requests:
+            cpu: 10m
+            memory: 10Mi
+      terminationGracePeriodSeconds: 60
+      volumes:
+      - emptyDir: {}
+        name: temp
+      - emptyDir: {}
+        name: var-run
+      - secret:
+          secretName: element-test-generated
+        name: secret-generated
+      - name: config
+        configMap:
+          name: element-test-postgres
+      - name: database
+        persistentVolumeClaim:
+          claimName: element-test-postgres-data
+---
+# Source: matrix-stack/templates/synapse/synapse_statefulset.yaml
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse-main
+    app.kubernetes.io/instance: element-test-synapse-main
+    app.kubernetes.io/version: "v1.135.2"
+    
+    k8s.element.io/synapse-instance: element-test-synapse
+    k8s.element.io/synapse-config-hash: "37f59204606c4732906ba05869e1bc90282ea034"
+    k8s.element.io/synapse-secret-hash: "fb944cdc607d2d8036c452a39a38e7b29becea11"
+    k8s.element.io/postgres-password-synapse-hash: 866b668ba3afebcd52f0296b29468923995500fe
+  name: element-test-synapse-main
+  namespace: default
+spec:
+  serviceName: element-test-synapse-main
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: element-test-synapse-main
+  updateStrategy:
+    type: RollingUpdate
+  # Without this CrashLoopBackoffs due to config failures block pod recreation
+  podManagementPolicy: Parallel
+  
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-server
+        app.kubernetes.io/name: synapse-main
+        app.kubernetes.io/instance: element-test-synapse-main
+        app.kubernetes.io/version: "v1.135.2"
+        
+        k8s.element.io/synapse-instance: element-test-synapse
+        k8s.element.io/synapse-config-hash: "37f59204606c4732906ba05869e1bc90282ea034"
+        k8s.element.io/synapse-secret-hash: "fb944cdc607d2d8036c452a39a38e7b29becea11"
+        k8s.element.io/postgres-password-synapse-hash: 866b668ba3afebcd52f0296b29468923995500fe
+    spec:
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-synapse
+      securityContext:
+        fsGroup: 10091
+        runAsGroup: 10091
+        runAsNonRoot: true
+        runAsUser: 10091
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      initContainers:
+      - name: render-config
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - render-config
+        - -output
+        - /conf/homeserver.yaml
+        - /config-templates/01-homeserver-underrides.yaml
+        - /secrets/element-test-synapse/user-user-config.yaml
+        - /config-templates/04-homeserver-overrides.yaml
+        - /config-templates/05-main.yaml
+        
+        env:
+        - name: APPLICATION_NAME
+          value: '{{ hostname }}'
+        - name: SYNAPSE_POSTGRES_PASSWORD
+          value: '{{ readfile "/secrets/element-test-generated/POSTGRES_SYNAPSE_PASSWORD" |
+            quote }}'
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        volumeMounts:
+        - mountPath: /config-templates
+          name: plain-config
+          readOnly: true
+        - mountPath: /secrets/element-test-synapse
+          name: "secret-426934431805"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf
+          name: rendered-config
+          readOnly: false
+      - name: db-wait
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - tcpwait
+        - -address
+        - "element-test-postgres.default.svc.cluster.local:5432"
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+      containers:
+      - name: synapse
+        image: "ghcr.io/element-hq/synapse:v1.135.2"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "python3"
+        - "-m"
+        - synapse.app.homeserver
+        - "-c"
+        - /conf/homeserver.yaml
+        
+        env:
+        - name: LD_PRELOAD
+          value: libjemalloc.so.2
+        ports:
+        - containerPort: 8008
+          name: synapse-http
+          protocol: TCP
+        - containerPort: 9093
+          name: synapse-repl
+          protocol: TCP
+        - containerPort: 8080
+          name: synapse-health
+          protocol: TCP
+        - containerPort: 9001
+          name: synapse-metrics
+          protocol: TCP
+        startupProbe:
+          
+          failureThreshold: 54
+          periodSeconds: 2
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /health
+            port: synapse-health
+        livenessProbe:
+          
+          failureThreshold: 8
+          periodSeconds: 6
+          successThreshold: 1
+          timeoutSeconds: 2
+          httpGet:
+            path: /health
+            port: synapse-health
+        readinessProbe:
+          
+          failureThreshold: 8
+          periodSeconds: 2
+          successThreshold: 2
+          timeoutSeconds: 2
+          httpGet:
+            path: /health
+            port: synapse-health
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        volumeMounts:
+        - mountPath: "/conf/homeserver.yaml"
+          name: rendered-config
+          subPath: homeserver.yaml
+          readOnly: true
+        - mountPath: /secrets/element-test-synapse
+          name: "secret-426934431805"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf/log_config.yaml
+          name: plain-config
+          subPath: log_config.yaml
+          readOnly: false
+        - mountPath: /media
+          name: media
+          readOnly: false
+        - mountPath: /tmp
+          name: tmp
+          readOnly: false
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: element-test-synapse
+        name: plain-config
+      - secret:
+          secretName: element-test-synapse
+        name: secret-426934431805
+      - secret:
+          secretName: element-test-generated
+        name: secret-18c15ed64849
+      - emptyDir:
+          medium: Memory
+        name: "rendered-config"
+      - persistentVolumeClaim:
+          claimName: element-test-synapse-media
+        name: "media"
+      - emptyDir:
+          medium: Memory
+        name: "tmp"
+---
+# Source: matrix-stack/templates/element-web/ingress.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: element-test-element-web
+  namespace: default
+spec:
+  parentRefs:
+    - name: taskcenter
+      namespace: taskcenter
+  hostnames:
+    - "chat.tasklab.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: element-test-element-web
+          port: 80
+---
+# Source: matrix-stack/templates/matrix-authentication-service/ingress.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: element-test-matrix-authentication-service
+  namespace: default
+  
+spec:
+  parentRefs:
+    - name: taskcenter
+      namespace: taskcenter
+  hostnames:
+    - "account.tasklab.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: element-test-matrix-authentication-service
+          port: 8080
+---
+# Source: matrix-stack/templates/matrix-rtc/ingress.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: element-test-matrix-rtc
+  namespace: default
+  annotations:
+spec:
+  parentRefs:
+    - name: taskcenter
+      namespace: taskcenter
+  hostnames:
+    - "mrtc.tasklab.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /sfu/get
+      backendRefs:
+        - name: element-test-matrix-rtc-authorisation-service
+          port: 8080
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 120s
+      backendRefs:
+        - name: element-test-matrix-rtc-sfu
+          port: 7880
+---
+# Source: matrix-stack/templates/synapse/synapse_ingress.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: element-test-synapse
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: synapse
+    app.kubernetes.io/instance: element-test-synapse
+    k8s.element.io/target-name: haproxy
+    k8s.element.io/target-instance: element-test-haproxy
+    app.kubernetes.io/version: "3.1-alpine"
+  annotations:
+spec:
+  parentRefs:
+    - name: taskcenter
+      namespace: taskcenter
+  hostnames:
+    - "matrix.tasklab.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/api/v1/login
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/api/v1/refresh
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/api/v1/logout
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/r0/login
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/r0/refresh
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/r0/logout
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/v3/login
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/v3/refresh
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/v3/logout
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/unstable/login
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/unstable/refresh
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix/client/unstable/logout
+      backendRefs:
+        - name: "element-test-matrix-authentication-service"
+          port: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_matrix
+      backendRefs:
+        - name: element-test-synapse
+          port: 8008
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /_synapse
+      backendRefs:
+        - name: element-test-synapse
+          port: 8008
+---
+# Source: matrix-stack/templates/well-known/ingress.yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: element-test-well-known
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-stack-ingress
+    app.kubernetes.io/name: well-known-ingress
+    app.kubernetes.io/instance: element-test-well-known-ingress
+    app.kubernetes.io/version: "3.1-alpine"
+    k8s.element.io/target-name: haproxy
+    k8s.element.io/target-instance: element-test-haproxy
+spec:
+  parentRefs:
+    - name: taskcenter
+      namespace: taskcenter
+  hostnames:
+    - "main.tasklab.dev"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: element-test-well-known
+          port: 8010
+---
+# Source: matrix-stack/templates/deployment-markers/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-20"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-pre
+    app.kubernetes.io/instance: element-test-deployment-markers-pre
+    app.kubernetes.io/version: "0.5.5"
+  name: element-test-deployment-markers-pre
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/deployment-markers/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: "-20"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-post
+    app.kubernetes.io/instance: element-test-deployment-markers-post
+    app.kubernetes.io/version: "0.5.5"
+  name: element-test-deployment-markers-post
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/init-secrets/serviceaccount.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "-10"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: init-secrets
+    app.kubernetes.io/instance: element-test-init-secrets
+    app.kubernetes.io/version: "0.5.5"
+  name: element-test-init-secrets
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/synapse/synapse_serviceaccount_hook.yaml
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse-check-config
+    app.kubernetes.io/instance: element-test-synapse-check-config
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse-check-config
+  name: element-test-synapse-check-config
+  namespace: default
+automountServiceAccountToken: false
+---
+# Source: matrix-stack/templates/synapse/synapse_secret_hook.yaml
+apiVersion: v1
+kind: Secret
+type: Opaque
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse-check-config
+    app.kubernetes.io/instance: element-test-synapse-check-config
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse-check-config
+  name: element-test-synapse-hook
+  namespace: default
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-5"
+data:
+  user-user-config.yaml: ZmVkZXJhdGlvbl9kb21haW5fd2hpdGVsaXN0OgotICJhY2NvdW50LnRhc2tsYWIuZGV2Igo=
+---
+# Source: matrix-stack/templates/synapse/synapse_configmap_hook.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse-check-config
+    app.kubernetes.io/instance: element-test-synapse-check-config
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse-check-config
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-5"
+  name: element-test-synapse-hook
+  namespace: default
+data:
+  
+  01-homeserver-underrides.yaml: |
+    report_stats: false
+    
+    require_auth_for_profile_requests: true
+    
+    federation_client_minimum_tls_version: '1.2'
+    # The maximum allowed duration by which sent events can be delayed, as
+    # per MSC4140.
+    max_event_delay_duration: 24h
+    
+    rc_message:
+      # This needs to match at least e2ee key sharing frequency plus a bit of headroom
+      # Note key sharing events are bursty
+      per_second: 0.5
+      burst_count: 30
+    
+    rc_delayed_event_mgmt:
+      # This needs to match at least the heart-beat frequency plus a bit of headroom
+      # Currently the heart-beat is every 5 seconds which translates into a rate of 0.2s
+      per_second: 1
+      burst_count: 20
+    
+  04-homeserver-overrides.yaml: |
+    public_baseurl: https://matrix.tasklab.dev/
+    server_name: main.tasklab.dev
+    signing_key_path: /secrets/element-test-generated/SYNAPSE_SIGNING_KEY
+    enable_metrics: true
+    log_config: "/conf/log_config.yaml"
+    macaroon_secret_key_path:  /secrets/element-test-generated/SYNAPSE_MACAROON
+    registration_shared_secret_path: /secrets/element-test-generated/SYNAPSE_REGISTRATION_SHARED_SECRET
+    
+    database:
+      name: psycopg2
+      args:
+        user: "synapse_user"
+        password: ${SYNAPSE_POSTGRES_PASSWORD}
+        database: "synapse"
+        host: "element-test-postgres.default.svc.cluster.local"
+        port: 5432
+        sslmode: prefer
+    
+    
+        application_name: ${APPLICATION_NAME}
+        keepalives: 1
+        keepalives_idle: 10
+        keepalives_interval: 10
+        keepalives_count: 3
+    
+    # The default as of 1.27.0
+    ip_range_blacklist:
+    - '127.0.0.0/8'
+    - '10.0.0.0/8'
+    - '172.16.0.0/12'
+    - '192.168.0.0/16'
+    - '100.64.0.0/10'
+    - '192.0.0.0/24'
+    - '169.254.0.0/16'
+    - '192.88.99.0/24'
+    - '198.18.0.0/15'
+    - '192.0.2.0/24'
+    - '198.51.100.0/24'
+    - '203.0.113.0/24'
+    - '224.0.0.0/4'
+    - '::1/128'
+    - 'fe80::/10'
+    - 'fc00::/7'
+    - '2001:db8::/32'
+    - 'ff00::/8'
+    - 'fec0::/10'
+    experimental_features:
+      # MSC3266: Room summary API. Used for knocking over federation
+      msc3266_enabled: true
+      # MSC4222 needed for syncv2 state_after. This allow clients to
+      # correctly track the state of the room.
+      msc4222_enabled: true
+      msc3861:
+        enabled: true
+    
+        issuer: http://element-test-matrix-authentication-service.default.svc.cluster.local:8080/
+        client_id: 0000000000000000000SYNAPSE
+        client_auth_method: client_secret_basic
+        # client.<client_id> in the MAS secret
+        client_secret_path: /secrets/element-test-generated/MAS_SYNAPSE_OIDC_CLIENT_SECRET
+        # serverSecret in the MAS secret
+        admin_token_path: /secrets/element-test-generated/MAS_SYNAPSE_SHARED_SECRET
+        introspection_endpoint: "http://element-test-matrix-authentication-service.default.svc.cluster.local:8080/oauth2/introspect"
+    
+      # QR Code Login. Requires MAS
+      msc4108_enabled: true
+    password_config:
+      localdb_enabled: false
+      enabled: false
+    
+    send_federation: true
+    
+    # This is still required despite media_storage_providers as otherwise Synapse attempts to mkdir /media_store
+    media_store_path: "/media/media_store"
+    max_upload_size: "100M"
+    
+    start_pushers: true
+    
+    instance_map:
+      main:
+        host: element-test-synapse-main.default.svc.cluster.local.
+        port: 9093
+    
+  05-main.yaml: |
+    
+    worker_app: synapse.app.homeserver
+    listeners:
+    - port: 8008
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: true
+      resources:
+      - names:
+        - client
+        - federation
+        compress: false
+    - port: 9093
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: false
+      resources:
+      - names: [replication]
+        compress: false
+    - type: metrics
+      port: 9001
+      bind_addresses: ['0.0.0.0']
+    - port: 8080
+      tls: false
+      bind_addresses: ['0.0.0.0']
+      type: http
+      x_forwarded: false
+      resources:
+      - names: [health]
+        compress: false
+    enable_media_repo: true
+    
+  log_config.yaml: |
+    version: 1
+    
+    formatters:
+      precise:
+        format: '%(asctime)s - %(name)s - %(lineno)d - %(levelname)s - %(request)s - %(message)s'
+    
+    handlers:
+      console:
+        class: logging.StreamHandler
+        formatter: precise
+    
+    loggers:
+      synapse.storage.SQL:
+        level: "INFO"
+    
+    root:
+      level: "INFO"
+      handlers:
+      - console
+    
+    disable_existing_loggers: false
+---
+# Source: matrix-stack/templates/deployment-markers/role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: element-test-deployment-markers-pre
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-pre
+    app.kubernetes.io/instance: element-test-deployment-markers-pre
+    app.kubernetes.io/version: "0.5.5"
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-20"
+rules:
+
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["configmaps"]
+  resourceNames: [ "element-test-markers" ]
+  verbs: ["get", "update"]
+---
+# Source: matrix-stack/templates/deployment-markers/role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: element-test-deployment-markers-post
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-post
+    app.kubernetes.io/instance: element-test-deployment-markers-post
+    app.kubernetes.io/version: "0.5.5"
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "-20"
+rules:
+
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["configmaps"]
+  resourceNames: [ "element-test-markers" ]
+  verbs: ["get", "update"]
+---
+# Source: matrix-stack/templates/init-secrets/role.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: element-test-init-secrets
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: init-secrets
+    app.kubernetes.io/instance: element-test-init-secrets
+    app.kubernetes.io/version: "0.5.5"
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+rules:
+
+- apiGroups: [""]
+  resources: ["secrets"]
+  verbs: ["create"]
+- apiGroups: [""]
+  resources: ["secrets"]
+  resourceNames: [ "element-test-generated" ]
+  verbs: ["get", "update"]
+---
+# Source: matrix-stack/templates/deployment-markers/rolebinding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: element-test-deployment-markers-pre
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-pre
+    app.kubernetes.io/instance: element-test-deployment-markers-pre
+    app.kubernetes.io/version: "0.5.5"
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-20"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: element-test-deployment-markers-pre
+subjects:
+- kind: ServiceAccount
+  name: element-test-deployment-markers-pre
+  namespace: default
+---
+# Source: matrix-stack/templates/deployment-markers/rolebinding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: element-test-deployment-markers-post
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-post
+    app.kubernetes.io/instance: element-test-deployment-markers-post
+    app.kubernetes.io/version: "0.5.5"
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "-20"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: element-test-deployment-markers-post
+subjects:
+- kind: ServiceAccount
+  name: element-test-deployment-markers-post
+  namespace: default
+---
+# Source: matrix-stack/templates/init-secrets/rolebinding.yaml
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: element-test-init-secrets
+  namespace: default
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: init-secrets
+    app.kubernetes.io/instance: element-test-init-secrets
+    app.kubernetes.io/version: "0.5.5"
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: element-test-init-secrets
+subjects:
+- kind: ServiceAccount
+  name: element-test-init-secrets
+  namespace: default
+---
+# Source: matrix-stack/templates/deployment-markers/job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: element-test-deployment-markers-pre
+  namespace: default
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-20"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-pre
+    app.kubernetes.io/instance: element-test-deployment-markers-pre
+    app.kubernetes.io/version: "0.5.5"
+spec:
+  backoffLimit: 6
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  template:
+    metadata:
+      annotations:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-tools
+        app.kubernetes.io/name: deployment-markers-pre
+        app.kubernetes.io/instance: element-test-deployment-markers-pre
+        app.kubernetes.io/version: "0.5.5"
+    spec:
+      restartPolicy: OnFailure
+      
+      automountServiceAccountToken: true
+      serviceAccountName: element-test-deployment-markers-pre
+      securityContext:
+        fsGroup: 10010
+        runAsGroup: 10010
+        runAsNonRoot: true
+        runAsUser: 10010
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: deployment-markers
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        
+        env:
+        - name: NAMESPACE
+          value: default
+        command:
+        - "/matrix-tools"
+        - "deployment-markers"
+        - "-step"
+        - "pre"
+        - "-markers"
+        - "element-test-markers:MATRIX_STACK_MSC3861:delegated_auth:delegated_auth;syn2mas_migrated"
+        - "-labels"
+        - "app.kubernetes.io/managed-by=Helm,app.kubernetes.io/part-of=matrix-stack,app.kubernetes.io/component=matrix-tools,app.kubernetes.io/name=deployment-markers,app.kubernetes.io/instance=element-test-deployment-markers,app.kubernetes.io/version=0.5.5"
+---
+# Source: matrix-stack/templates/deployment-markers/job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: element-test-deployment-markers-post
+  namespace: default
+  annotations:
+    "helm.sh/hook": post-install,post-upgrade
+    "helm.sh/hook-weight": "-20"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: deployment-markers-post
+    app.kubernetes.io/instance: element-test-deployment-markers-post
+    app.kubernetes.io/version: "0.5.5"
+spec:
+  backoffLimit: 6
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  template:
+    metadata:
+      annotations:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-tools
+        app.kubernetes.io/name: deployment-markers-post
+        app.kubernetes.io/instance: element-test-deployment-markers-post
+        app.kubernetes.io/version: "0.5.5"
+    spec:
+      restartPolicy: OnFailure
+      
+      automountServiceAccountToken: true
+      serviceAccountName: element-test-deployment-markers-post
+      securityContext:
+        fsGroup: 10010
+        runAsGroup: 10010
+        runAsNonRoot: true
+        runAsUser: 10010
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: deployment-markers
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        
+        env:
+        - name: NAMESPACE
+          value: default
+        command:
+        - "/matrix-tools"
+        - "deployment-markers"
+        - "-step"
+        - "post"
+        - "-markers"
+        - "element-test-markers:MATRIX_STACK_MSC3861:delegated_auth:delegated_auth;syn2mas_migrated"
+        - "-labels"
+        - "app.kubernetes.io/managed-by=Helm,app.kubernetes.io/part-of=matrix-stack,app.kubernetes.io/component=matrix-tools,app.kubernetes.io/name=deployment-markers,app.kubernetes.io/instance=element-test-deployment-markers,app.kubernetes.io/version=0.5.5"
+---
+# Source: matrix-stack/templates/init-secrets/job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: element-test-init-secrets
+  namespace: default
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "-10"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-tools
+    app.kubernetes.io/name: init-secrets
+    app.kubernetes.io/instance: element-test-init-secrets
+    app.kubernetes.io/version: "0.5.5"
+spec:
+  backoffLimit: 6
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  template:
+    metadata:
+      annotations:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-tools
+        app.kubernetes.io/name: init-secrets
+        app.kubernetes.io/instance: element-test-init-secrets
+        app.kubernetes.io/version: "0.5.5"
+    spec:
+      restartPolicy: OnFailure
+      
+      automountServiceAccountToken: true
+      serviceAccountName: element-test-init-secrets
+      securityContext:
+        fsGroup: 10010
+        runAsGroup: 10010
+        runAsNonRoot: true
+        runAsUser: 10010
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      containers:
+      - name: init-secrets
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        resources:
+          limits:
+            memory: 200Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        
+        env:
+        - name: NAMESPACE
+          value: default
+        command:
+        - "/matrix-tools"
+        - "generate-secrets"
+        - "-secrets"
+        - "element-test-generated:POSTGRES_SYNAPSE_PASSWORD:rand32,element-test-generated:POSTGRES_MATRIX_AUTHENTICATION_SERVICE_PASSWORD:rand32,element-test-generated:POSTGRES_ADMIN_PASSWORD:rand32,element-test-generated:ELEMENT_CALL_LIVEKIT_SECRET:rand32,element-test-generated:SYNAPSE_MACAROON:rand32,element-test-generated:SYNAPSE_REGISTRATION_SHARED_SECRET:rand32,element-test-generated:SYNAPSE_SIGNING_KEY:signingkey,element-test-generated:MAS_SYNAPSE_SHARED_SECRET:rand32,element-test-generated:MAS_SYNAPSE_OIDC_CLIENT_SECRET:rand32,element-test-generated:MAS_ENCRYPTION_SECRET:hex32,element-test-generated:MAS_RSA_PRIVATE_KEY:rsa,element-test-generated:MAS_ECDSA_PRIME256V1_PRIVATE_KEY:ecdsaprime256v1"
+        - "-labels"
+        - "app.kubernetes.io/managed-by=Helm,app.kubernetes.io/part-of=matrix-stack,app.kubernetes.io/component=matrix-tools,app.kubernetes.io/name=init-secrets,app.kubernetes.io/instance=element-test-init-secrets,app.kubernetes.io/version=0.5.5"
+---
+# Source: matrix-stack/templates/synapse/synapse_check_config_job_hook.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: element-test-synapse-check-config
+  namespace: default
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade
+    "helm.sh/hook-weight": "0"
+  labels:
+    
+    helm.sh/chart: "matrix-stack-25.8.2-dev"
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: matrix-stack
+    app.kubernetes.io/component: matrix-server
+    app.kubernetes.io/name: synapse-check-config
+    app.kubernetes.io/instance: element-test-synapse-check-config
+    app.kubernetes.io/version: "v1.135.2"
+    k8s.element.io/synapse-instance: element-test-synapse-check-config
+    k8s.element.io/synapse-config-hash: "37f59204606c4732906ba05869e1bc90282ea034"
+    k8s.element.io/synapse-secret-hash: "fb944cdc607d2d8036c452a39a38e7b29becea11"
+    k8s.element.io/postgres-password-synapse-hash: 866b668ba3afebcd52f0296b29468923995500fe
+spec:
+  backoffLimit: 0
+  completionMode: NonIndexed
+  completions: 1
+  manualSelector: false
+  parallelism: 1
+  podReplacementPolicy: TerminatingOrFailed
+  
+  template:
+    metadata:
+      labels:
+        
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: matrix-stack
+        app.kubernetes.io/component: matrix-server
+        app.kubernetes.io/name: synapse-check-config
+        app.kubernetes.io/instance: element-test-synapse-check-config
+        app.kubernetes.io/version: "v1.135.2"
+        k8s.element.io/synapse-instance: element-test-synapse-check-config
+        k8s.element.io/synapse-config-hash: "37f59204606c4732906ba05869e1bc90282ea034"
+        k8s.element.io/synapse-secret-hash: "fb944cdc607d2d8036c452a39a38e7b29becea11"
+        k8s.element.io/postgres-password-synapse-hash: 866b668ba3afebcd52f0296b29468923995500fe
+    spec:
+      restartPolicy: Never
+      
+      automountServiceAccountToken: false
+      serviceAccountName: element-test-synapse-check-config
+      securityContext:
+        fsGroup: 10091
+        runAsGroup: 10091
+        runAsNonRoot: true
+        runAsUser: 10091
+        seccompProfile:
+          type: RuntimeDefault
+        supplementalGroups: []
+      initContainers:
+      - name: render-config
+        image: "ghcr.io/element-hq/ess-helm/matrix-tools:0.5.5"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "/matrix-tools"
+        - render-config
+        - -output
+        - /conf/homeserver.yaml
+        - /config-templates/01-homeserver-underrides.yaml
+        - /secrets/element-test-synapse-hook/user-user-config.yaml
+        - /config-templates/04-homeserver-overrides.yaml
+        - /config-templates/05-main.yaml
+        
+        env:
+        - name: APPLICATION_NAME
+          value: '{{ hostname }}'
+        - name: SYNAPSE_POSTGRES_PASSWORD
+          value: '{{ readfile "/secrets/element-test-generated/POSTGRES_SYNAPSE_PASSWORD" |
+            quote }}'
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        volumeMounts:
+        - mountPath: /config-templates
+          name: plain-config
+          readOnly: true
+        - mountPath: /secrets/element-test-synapse-hook
+          name: "secret-d5b3791c65df"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf
+          name: rendered-config
+          readOnly: false
+      containers:
+      - name: synapse
+        image: "ghcr.io/element-hq/synapse:v1.135.2"
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        command:
+        - "python3"
+        - "-m"
+        - synapse.config
+        - "-c"
+        - /conf/homeserver.yaml
+        
+        env:
+        - name: LD_PRELOAD
+          value: libjemalloc.so.2
+        resources:
+          limits:
+            memory: 4Gi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        volumeMounts:
+        - mountPath: "/conf/homeserver.yaml"
+          name: rendered-config
+          subPath: homeserver.yaml
+          readOnly: true
+        - mountPath: /secrets/element-test-synapse-hook
+          name: "secret-d5b3791c65df"
+          readOnly: true
+        - mountPath: /secrets/element-test-generated
+          name: "secret-18c15ed64849"
+          readOnly: true
+        - mountPath: /conf/log_config.yaml
+          name: plain-config
+          subPath: log_config.yaml
+          readOnly: false
+        - mountPath: /media
+          name: media
+          readOnly: false
+        - mountPath: /tmp
+          name: tmp
+          readOnly: false
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: element-test-synapse-hook
+        name: plain-config
+      - secret:
+          secretName: element-test-synapse-hook
+        name: secret-d5b3791c65df
+      - secret:
+          secretName: element-test-generated
+        name: secret-18c15ed64849
+      - emptyDir:
+          medium: Memory
+        name: "rendered-config"
+      - emptyDir:
+          medium: Memory
+        name: "media"
+      - emptyDir:
+          medium: Memory
+        name: "tmp"

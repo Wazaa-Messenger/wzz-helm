@@ -19,6 +19,26 @@
         ]
       }
     },
+    "gateway": {
+      "type": "object",
+      "title": "Gateway Configuration",
+      "description": "Reference to the external Gateway API resource",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "name",
+        "namespace"
+      ],
+      "additionalProperties": false
+    },
     "certManager": {
       "type": "object",
       "properties": {
@@ -301,7 +321,7 @@
       }
     },
     "deploymentMarkers": {
-      "$id": "file://init-secrets",
+      "$id": "file://deployment-markers",
       "$schema": "https://json-schema.org/draft/2020-12/schema",
       "type": "object",
       "properties": {
